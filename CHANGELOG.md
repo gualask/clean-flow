@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.5 - 2026-11-29
+
+### Changed
+
+- `cf-architecture` no longer picks the structure itself: it presents one module divided by technical role and modules by capability for your repository, each with what it gives and its drawback, recommends one on whether the product will grow and whether the capabilities already have clear boundaries, and asks you before drawing the tree.
+- After your answer, `cf-architecture` recommends layers or vertical slices inside each module and asks whether to keep them.
+- `cf-architecture` keeps a component several modules share as one instance, such as a connection pool or a bus, in the shared code with a contract of its own that each module adapts.
+
+### Fixed
+
+- `cf-architecture`'s dependency check no longer reports a file as unassigned when its code is assigned element by element.
+
+### Removed
+
+- `cf-architecture` no longer runs a bundled script that counted the files touched by the commits that added a variant.
+
 ## 0.5.4 - 2026-11-26
 
 ### Changed
