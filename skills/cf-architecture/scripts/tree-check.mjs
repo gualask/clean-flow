@@ -15,7 +15,8 @@
 //     The most specific assignment wins: the element, then the longest path. A line starting with `#` is a comment.
 //   --root: where the source files are, when the index does not record it (used only to read Rust `impl ... for` headers).
 //   --edges: also list every module edge.
-// Output: tree lines that match no code (with the elements their file defines), code no line assigns, the ports and the uses each
+// Output: tree lines that match no code (with the elements their file defines), code no line assigns (whole files, or the elements
+// of a file that no line covers), the ports and the uses each
 // turns (a port that turns none is flagged), the cycles and the uses against the direction of the groups, each with the elements
 // that cause it. Imports do not count: an element depends on another where it uses it. Test code (test files, and modules named
 // `tests`, `test`, `test_*`, `*_test`, `*_tests`) is left out.
@@ -233,7 +234,17 @@ const show = (a, b, limit = 8) => {
   if (e.length > limit) out.push(`    +${e.length - limit} more elements`);
   return out.join('\n');
 };
-const unassigned = code.filter(p => moduleOf(p) === UNASSIGNED);
+// Code no line assigns, element by element: a file whose elements all have a module is assigned, whether by its own line or theirs.
+const symbolsIn = new Map(), loose = new Map(), testOnly = new Set();
+for (const [s, d] of defOf) {
+  if (d.test) { if (!symbolsIn.has(d.path)) testOnly.add(d.path); continue; }
+  testOnly.delete(d.path);
+  symbolsIn.set(d.path, (symbolsIn.get(d.path) ?? 0) + 1);
+  if (moduleOf(d.path, piece(s), method(s)) !== UNASSIGNED) continue;
+  const l = loose.get(d.path) ?? loose.set(d.path, { n: 0, names: new Set() }).get(d.path); l.n++; l.names.add(piece(s));
+}
+const unassigned = code.filter(p => symbolsIn.has(p) ? loose.has(p) : !testOnly.has(p) && moduleOf(p) === UNASSIGNED)
+  .map(p => !loose.has(p) || loose.get(p).n === symbolsIn.get(p) ? p : `${p}: ${[...loose.get(p).names].sort().join(', ')}`);
 console.log(`Index: ${code.length} source files. Tree: ${groupOf.size} modules in ${groups.length} groups (${groups.join(' < ')}).`);
 console.log(`\nTree lines that match no code: ${unmatched.length || malformed.length ? '' : 'none'}`);
 for (const m of malformed) console.log(`  ${m}`);
@@ -244,7 +255,7 @@ for (const t of unmatched) {
   if (els.length) console.log(`    ${path} defines: ${els.slice(0, 40).join(', ')}${els.length > 40 ? ` +${els.length - 40}` : ''}`);
   else { const base = path.split('/').pop(); const near = code.filter(p => p.endsWith('/' + base) || p === base); console.log(`    no such file in the index${near.length ? `; files with that name: ${near.slice(0, 5).join(', ')}` : ''}`); }
 }
-console.log(`\nSource files no line assigns: ${unassigned.length ? unassigned.length : 'none'}`);
+console.log(`\nCode no line assigns: ${unassigned.length ? `${unassigned.length} files (a file alone: all of it; with names: only those elements)` : 'none'}`);
 for (const p of unassigned.slice(0, 30)) console.log(`  ${p}`);
 if (unassigned.length > 30) console.log(`  +${unassigned.length - 30} more`);
 const byPort = new Map();

@@ -108,6 +108,14 @@ test("moving one element clears the cycle, and one method can move alone", async
   assert.match(out, /Tree lines that match no code: none/);
 });
 
+test("code no line assigns is counted element by element: whole files, or the elements of a file no line covers", async () => {
+  assert.match(await check("[M]\na src/a/x.ts#A\nb src/b\n"), /Code no line assigns: none/);
+  assert.match(await check("[M]\na src/a\n"), /Code no line assigns: 1 files [^\n]*\n {2}src\/b\/y\.ts\n/);
+  assert.match(await check("[M]\nb src/b\na src/a/x.ts#A::run()\n"), /Code no line assigns: 1 files [^\n]*\n {2}src\/a\/x\.ts: A\n/);
+  const testModule = { path: "src/b/tests.ts", occurrences: [{ range: [0, 6, 7], symbol: SYMBOL("src/b/tests.ts", "T#"), def: true, enclosing: [0, 0, 2, 1] }] };
+  assert.match(await check("[M]\na src/a\nb src/b/y.ts\n", [...DOCS, testModule]), /Code no line assigns: none/);
+});
+
 test("a port line names its port, turns the use, and flags a line that turns none", async () => {
   const out = await check("[M]\na src/a\nb src/b\nport a BPort src/b/y.ts#B\nport b Unused src/a/x.ts#A::run()\n");
   assert.match(out, /Ports the tree introduces: 2\n {2}BPort \(owned by a\)\n {4}B \(src\/b\/y\.ts\): turns a <- b in src\/a\/x\.ts/);
