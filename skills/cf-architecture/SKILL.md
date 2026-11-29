@@ -12,7 +12,7 @@ List what the structure has to serve: what is hard to get right here, the invari
 
 - The kinds of client that invoke the system's operations, and each entry point (controller, command, handler) that must keep more than one persistent store consistent.
 - Ownership: who decides what, and whether the same decision is made in more than one place; when it is, name where it should be made once.
-- For each dimension the code varies along (platform or build target, provider, storage, configuration, or an analogous one), name its variants and every place that decides among them, in code, build conditions and UI, and where that decision should be made once. Where the variants have implementations of their own, run the bundled `scripts/variant-history.mjs`, resolved from the active skill root and never from the project working directory, with `--repo .` and the directories of those implementations: for every commit that added one it lists the files changed outside it. Cite that list and the commit as evidence; do not write your own count.
+- For each dimension the code varies along (platform or build target, provider, storage, configuration, or an analogous one), name its variants and every place that decides among them, in code, build conditions and UI, and where that decision should be made once.
 - Where the repository states its structure (an architecture doc, dependency rules, a layering), check the code against it: every import or call that crosses a stated boundary the wrong way is a finding, and so is every cycle between modules; name each with its `file:line`.
 
 ## Form
