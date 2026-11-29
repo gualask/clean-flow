@@ -4,7 +4,7 @@ Read [references/design-spec-lifecycle.md](references/design-spec-lifecycle.md):
 
 Besides the lifecycle sections, the spec holds:
 
-- the drivers and the form chosen;
+- the drivers, the top of the tree and the shape inside chosen;
 - the target tree the user replied to, with what each directory owns, the change it isolates or the problem it solves, and the `file:line` that proves it;
 - a `Moves` table, one row per move: what moves, from → to, the decision it carries (file:line), and the driver or boundary that requires it. A move with neither is not a move. Every move comes from the tree the user replied to; a change found only while writing the spec goes to `Questions` as an open question, not into `Moves`;
 - the migration order.
