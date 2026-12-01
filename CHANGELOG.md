@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 - 2026-12-01
+
+### Added
+
+- New skill `cf-divergence`: it finds where the product does the same thing in different ways, between clients, platforms or code paths, and asks you for each one which behavior to keep, whether the difference is intended, or to decide later.
+- `cf-divergence` reads the code, its comments, tests and history, and reads the documentation only when you say yes, then adds the divergences a document points to.
+- When an indexer for the language is installed, `cf-divergence` first compares the places where peers use the code they share differently, found by a bundled script.
+
+### Changed
+
+- `cf-architecture` runs `cf-divergence` on the same target and shows its divergences with the question on the top of the tree; until you decide one, the proposed tree keeps each place's current behavior.
+
 ## 0.5.5 - 2026-11-29
 
 ### Changed
