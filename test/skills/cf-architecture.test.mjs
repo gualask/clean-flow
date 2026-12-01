@@ -33,6 +33,22 @@ test("architecture asks the user for the top of the tree, with a recommendation 
   assert.match(contract, /draw the tree with the shape you recommend for it, say why, name the other, and ask whether to keep it/i);
 });
 
+test("architecture takes the divergences from cf-divergence, asks them with the top and keeps them out of the recommendation", async () => {
+  const contract = await read("SKILL.md");
+
+  // On one repository its own search found 1 of 4 oracle divergences, handed to cf-divergence 3 of 4; on a second, 4 of 4
+  // both ways; no subagent either way.
+  // Run in a subagent 2 times in 2 on the integrated pack, it indexed and read the code again: 48-57 calls against 23-30.
+  assert.match(contract, /Then run the `cf-divergence` skill in this conversation, not in a subagent, on the same target and take its entries as they are; ask them with the question on the top\. They are no ground for the recommendation\./);
+  // Drivers decided a divergence for the user ("not to be unified") before its entry asked it.
+  assert.match(contract, /Where the product does the same thing in different ways, name the places and leave the decision to its entry under `Divergences`\./);
+  assert.match(contract, /when every place gives the same answer, name where it should be made once\./);
+  // A tree drawn after the answer gave one client the other's behavior while the divergence was still open.
+  assert.match(contract, /Where the tree makes a divergence's decision once, it gives it the behavior the user chose, or today's behavior of each place while the user has not chosen\./);
+  // Taken "as they are", the entries reached the slot cut down in 2 runs of 3: one question for all of them, or one line each.
+  assert.match(contract, /- \*\*Divergences\*\*: with the top of the tree, the entries `cf-divergence` returns, each whole: Today, Options, Removes, For the user and its Question; or its line saying there is none/);
+});
+
 test("architecture checks the target tree with the bundled script where an indexer runs", async () => {
   // Read only for a tree drawn after the answer on the top: a feature handoff and a routed finding, given the same trigger and
   // slot for every tree, read it and ran the script without changing a decision; bound to the flow, they did neither.

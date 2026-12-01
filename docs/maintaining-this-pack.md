@@ -48,6 +48,7 @@ docs/            maintainer guide, golden rules, sources/ (one mirror per skill)
 Public skill entrypoints:
 
 - `cf-architecture`
+- `cf-divergence`
 - `cf-mr-wolf`
 - `cf-scenario`
 - `cf-deadcode`
@@ -80,6 +81,7 @@ Pack-wide golden rules live in [golden-rules.md](./golden-rules.md).
 
 - Public skill contracts live in `skills/*/SKILL.md`.
 - Shared authoring rules live in `shared/references/`; their committed copies live under the consuming skill's `references/` directory. Architecture criteria (the capability/adapter rule and the brake on new adapters or contracts) live in the body of `cf-architecture/SKILL.md`; no other skill reads them. Brainstorm hands ownership of what a feature adds to architecture instead (see the brainstorm flow). Review and scenario do not load them: two-arm checks found the same lens-4 finding and the same scenario verdict with and without them. Per-flow loading conditions live in the consuming controllers. `cf-architecture` keeps its procedure and its ownership and contract rules in `SKILL.md`. The draft → spec cycle (`.cflow/specs/draft.md`, resume, review, promotion) lives once in `design-spec-lifecycle.md`, shared by brainstorm and architecture; each keeps its own process and spec sections (architecture's in its private `references/spec.md`, so the analysis body stays free of spec instructions).
+- `cf-architecture` runs `cf-divergence` in the same turn and takes its entries as they are: the one skill that opens another, where every other skill routes and lets the user open the next; the definition of a divergence and its entry live only in `cf-divergence/SKILL.md`.
 - Shared deterministic helpers live in `shared/scripts/`; their committed copies live under the consuming skill's `scripts/` directory.
 - Shared vendoring configuration lives in `shared/vendor.json`.
 - Artifact ownership is declared in the owning skill's `SKILL.md` with an `Owns` bullet naming the `.cflow` path; a contract test rejects any `.cflow` artifact a skill references without an owner. Templates live in public skill `assets/` directories, and any cross-skill use must be an explicit runtime path.
@@ -89,6 +91,7 @@ Pack-wide golden rules live in [golden-rules.md](./golden-rules.md).
 Mirrors (sources of each skill's rules):
 
 - `cf-architecture`: [sources/cf-architecture.md](./sources/cf-architecture.md)
+- `cf-divergence`: [sources/cf-divergence.md](./sources/cf-divergence.md)
 - `cf-mr-wolf`: [sources/cf-mr-wolf.md](./sources/cf-mr-wolf.md)
 - `cf-scenario`: [sources/cf-scenario.md](./sources/cf-scenario.md)
 - `cf-deadcode`: [sources/cf-deadcode.md](./sources/cf-deadcode.md)
@@ -249,5 +252,5 @@ The most important manual validation is a real target-repo run:
 
 1. install the plugin from a clean clone of the working tree, since a local path also copies untracked files such as the trial folder and `node_modules/`: `claude plugin marketplace add <clone>` and `claude plugin install cflow@clean-flow`, or `codex plugin marketplace add <clone>` and `codex plugin add cflow@clean-flow`
 2. exercise each public skill on a real task
-3. confirm the host lists the ten skills as `cflow:cf-*`
+3. confirm the host lists the eleven skills as `cflow:cf-*`
 4. confirm each `.cflow/` artifact is the one the owning `SKILL.md` declares

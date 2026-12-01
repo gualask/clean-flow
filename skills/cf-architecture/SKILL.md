@@ -11,8 +11,9 @@ Produce these in order, each from the one before, reading the code, tests, docs,
 List what the structure has to serve: what is hard to get right here, the invariants the system must guarantee, the state, the external systems, and what changes in it. In that list:
 
 - The kinds of client that invoke the system's operations, and each entry point (controller, command, handler) that must keep more than one persistent store consistent.
-- Ownership: who decides what, and whether the same decision is made in more than one place; when it is, name where it should be made once.
-- For each dimension the code varies along (platform or build target, provider, storage, configuration, or an analogous one), name its variants and every place that decides among them, in code, build conditions and UI, and where that decision should be made once.
+- Ownership: who decides what, and whether the same decision is made in more than one place; when every place gives the same answer, name where it should be made once.
+- For each dimension the code varies along (platform or build target, provider, storage, configuration, or an analogous one), name its variants and every place that decides among them, in code, build conditions and UI, and where the choice among them should be made once.
+- Where the product does the same thing in different ways, name the places and leave the decision to its entry under `Divergences`.
 - Where the repository states its structure (an architecture doc, dependency rules, a layering), check the code against it: every import or call that crosses a stated boundary the wrong way is a finding, and so is every cycle between modules; name each with its `file:line`.
 
 ## Top of the tree
@@ -27,6 +28,8 @@ Whether the top of the tree is one module divided by technical role or modules b
 Modules named for a capability can cut across how the code runs: before presenting them, read [references/dependency-check.md](references/dependency-check.md) and check them as it checks a tree, correcting them as it says. Cite the script's last output in full; the ports are the ones it lists.
 
 Then recommend one, on two grounds only. Whether the product will grow: the user knows it; cite what the repository's plans say, or that they say nothing, and give the recommendation for each answer. Whether the capabilities already have clear perimeters: the check shows it, by the ports the modules add, the types they split and the code a module does not hold. How much code moves, how long the migration takes and how much of the current structure survives are not grounds. Ask the user; draw the target tree after the answer.
+
+Then run the `cf-divergence` skill in this conversation, not in a subagent, on the same target and take its entries as they are; ask them with the question on the top. They are no ground for the recommendation.
 
 ## Inside
 
@@ -48,7 +51,7 @@ A state or policy belongs to the capability when any kind of client invoking the
 
 ## Target tree
 
-Present one target tree in the conversation, in the shape of the entries in `references/forms.md` for the top chosen and the shape inside; where it has layers, their names come from one convention, named.
+Present one target tree in the conversation, in the shape of the entries in `references/forms.md` for the top chosen and the shape inside; where it has layers, their names come from one convention, named. Where the tree makes a divergence's decision once, it gives it the behavior the user chose, or today's behavior of each place while the user has not chosen.
 
 Before presenting a tree drawn after the answer on the top of the tree, read [references/dependency-check.md](references/dependency-check.md): it checks the tree's dependencies against a SCIP index with the bundled script.
 
@@ -74,5 +77,6 @@ Return only:
 
 - **Drivers**: the list above, with the `file:line` of each; omitted for a feature handoff or a routed finding.
 - **Top of the tree**: the two alternatives for this repository, each with what it gives, its drawback here and the evidence; the script's last output on the modules in full, or the line saying they are not checked; the recommendation on its two grounds; the question; omitted for a feature handoff or a routed finding.
+- **Divergences**: with the top of the tree, the entries `cf-divergence` returns, each whole: Today, Options, Removes, For the user and its Question; or its line saying there is none; omitted for a feature handoff or a routed finding.
 - **Target tree**: once the top is chosen, one tree, with the shape inside it, its reason, the other shape and the question; under each directory, what it owns, the change it isolates or the problem it solves, and the `file:line` that proves it; then the elements the tree moves out of their current file; for a tree drawn after the answer on the top, also the last output of `scripts/tree-check.mjs`, or the line saying the dependencies are not checked.
 - **Unchanged**: the existing boundaries whose condition in `Boundaries` holds, with the same evidence.

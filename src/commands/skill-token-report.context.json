@@ -12,7 +12,22 @@
             "references/owner-check.md",
             "references/dependency-check.md",
             "references/design-spec-lifecycle.md"
+          ],
+          "handoffs": [
+            {
+              "to": "cf-divergence:default",
+              "kind": "conditional",
+              "context": "same-thread"
+            }
           ]
+        }
+      }
+    },
+    "cf-divergence": {
+      "flows": {
+        "default": {
+          "required": [],
+          "conditional": []
         }
       }
     },

@@ -93,6 +93,10 @@ codex plugin remove cflow@clean-flow
 
 Assesses the architecture of a repository or subsystem and proposes a target structure, with the evidence for each part.
 
+### `cf-divergence`
+
+Finds where the product does the same thing in different ways and asks you which behavior to keep.
+
 ### `cf-mr-wolf`
 
 Recovers the goal behind a symptom or a doubt, asking what matters to you before recommending anything.
