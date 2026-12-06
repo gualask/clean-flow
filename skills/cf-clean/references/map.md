@@ -19,11 +19,11 @@ Do not open source files in full and run no lens. Allowed inputs: bundled `scrip
 Map file shape:
 
 - `Commit:` the HEAD commit the map was measured on; `Date:` the day it was built; `Total:` the script's total line.
-- One table row per area: the path exactly as passed to `--area` (or `(rest)`), files, LOC, estimated tokens, policy, state (`todo`, `done <commit>`, or `excluded: <reason>`).
+- One table row per area: the path exactly as passed to `--area` (or `(rest)`), files, LOC, estimated tokens, state (`todo`, `done <commit>`, or `excluded: <reason>`).
 
 ## Sweep an area
 
-1. The area's files are the primary files. Run the context gate of `references/context-gate.md` on them, batch when it says `batched`, and continue from `SKILL.md` Flow step 3.
+1. The area's files are the primary files. Read them as `SKILL.md` Flow step 2 says and continue from step 3.
 2. For each relation the sweep shows between this area's code and another area's file (a copy, a re-implementation, a value or format another area owns, a single consumer, or an analogous tie), read the other area's cited lines only and decide finding or not.
 3. Write the area's findings to `.cflow/cf-clean-recap.md` under `## <area>`, replacing the area's earlier section. Sections of other areas are outstanding work of the same map: keep them, and do not stop to ask about them.
 4. Set the area to `done <HEAD commit>`. Add `Coverage` to the output.

@@ -30,7 +30,7 @@ For any target:
 
 - **Audit surfaces** are repository-controlled references or documentation outside the primary files that lenses 1 or 3 inspect. Do not run the other lenses on an audit surface.
 - Test files are audit surfaces, not primary files, unless the request names them or asks to check tests. Their assertion quality belongs to `cf-test`.
-- Generated, vendored, and ignored paths stay out; the context gate's `generated` line names the lockfiles among them.
+- Generated, vendored, and ignored paths stay out; lockfiles are generated.
 
 ## Hard Gates
 
@@ -39,9 +39,9 @@ For any target:
 ## Flow
 
 1. Resolve the target and list primary files, deleted entries, and audit surfaces separately.
-2. Check whether `.cflow/cf-clean-map.md` exists by testing that path directly: `.cflow/` is git-ignored, so a file search that honors ignore files does not list it. When the target is the repository, an area of that map, or a request to continue from it, read `references/map.md`, which splits the repository into areas swept one per run and records which are done, and follow it. Otherwise read `references/context-gate.md`, which measures the primary files and selects `local` or `batched`. Run its installed-local context gate against every primary file before loading them in full. Follow its policy exactly; when it is `batched`, read `references/batched-execution.md`, which splits the files into batches and keeps the recap, and follow it.
+2. Check whether `.cflow/cf-clean-map.md` exists by testing that path directly: `.cflow/` is git-ignored, so a file search that honors ignore files does not list it. When the target is the repository, an area of that map, or a request to continue from it, read `references/map.md`, which splits the repository into areas swept one per run and records which are done, and follow it. Otherwise read the primary files as you judge best. If you split the pass, read `references/split-pass.md`, which keeps the batches and the findings in the recap, and follow it.
 3. Read `references/sweep.md` for the ten lenses and their routes, `references/navigation-cost.md` for the thresholds, naming test, and exemptions, and `references/string-boundaries.md` for the table of names sent and received. When the target is a move-shaped change, also read `references/reference-audit.md` for the searches that find stale references. Run every lens against its declared surface; only a lens whose observable condition is absent may be not applicable.
-4. For `local`, run the sweep sequentially. For `batched`, every batch applies every lens. The shared reference owns batching and completion; treat its merged ledger as the completed sweep before step 5.
+4. However you split the reading, every lens runs on every primary file before step 5.
 5. When the sweep produced at least one finding, read `references/handoff.md`, which defines finding content, grouping, routing, and the result, and build the routing output. With no findings, do not read it: report `Findings: none`, `Handoff: none`, and `Result: clear for the completed sweep`.
 
 The pass does not hunt bugs. A bug seen while reading goes under **Bugs seen** with its evidence; no other lens absorbs it.
@@ -54,7 +54,7 @@ Route, do not invoke: name the route and let the user choose what to open next.
 
 ## Artifacts
 
-- Owns `.cflow/cf-clean-recap.md`: the recap, written under the Recap File contract in `references/batched-execution.md`.
+- Owns `.cflow/cf-clean-recap.md`: the recap, written under the Recap File contract in `references/split-pass.md`.
 - Owns `.cflow/cf-clean-map.md`: the repository's areas and their coverage, under `references/map.md`.
 - When the recap already exists and the request is about it, work through it under the same contract instead of running the Flow.
 - Create or update no other repository file, including todo files and any other `.cflow/*` file. Persisting findings in a todo file belongs to `cf-docs`.
@@ -64,7 +64,6 @@ Route, do not invoke: name the route and let the user choose what to open next.
 When `references/map.md` builds the map or stops on an existing one, return only what it names. Otherwise return only:
 
 - **Target**: which target was resolved and how, primary file count and list, deleted entries, and audit surfaces inspected.
-- **Context budget**: measured files, LOC, estimated tokens, and selected policy.
 - **Lenses**: every lens by number, each marked as reporting, silent, or not applicable. A `not applicable` mark must name the condition that was absent; a mark without one is a lens that was skipped, and skipping is what this slot exists to make visible.
 - **Findings**: every finding, grouped by file, in the shape `references/handoff.md` defines. When the pass wrote the recap, the recap holds them: give the finding count per file and per route, and name the recap.
 - **Bugs seen**: each bug noticed while reading, with its evidence, or `none seen`; always followed by `bugs not searched for`.

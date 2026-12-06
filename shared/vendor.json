@@ -35,8 +35,6 @@
     },
     "cf-clean": {
       "references": [
-        "batched-execution.md",
-        "context-gate.md",
         "navigation-cost.md",
         "string-boundaries.md"
       ],

@@ -140,14 +140,13 @@
       "flows": {
         "default": {
           "required": [
-            "references/context-gate.md",
             "references/sweep.md",
             "references/navigation-cost.md",
             "references/string-boundaries.md"
           ],
           "conditional": [
             "references/map.md",
-            "references/batched-execution.md",
+            "references/split-pass.md",
             "references/reference-audit.md",
             "references/handoff.md"
           ]

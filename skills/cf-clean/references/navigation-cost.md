@@ -41,7 +41,7 @@ Two signals are alarm bells, not soft signals. Past these thresholds the default
 
 - nesting deeper than function -> block -> block
 - a source file past roughly 300 LOC.
-  This trigger fires only on implementation source; prose documentation and Markdown are never file-length candidates and are judged by their own documentation lenses.
+  This trigger fires only on implementation source; prose documentation and Markdown are never file-length candidates and are judged by their own documentation lenses. A test module inside a source file, such as Rust's `#[cfg(test)] mod tests`, is test code: count the file without it.
 
 Test files are out by default: the hard triggers and the soft signals reach a test file only when the request names it or asks to check tests.
 

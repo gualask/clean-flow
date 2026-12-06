@@ -94,7 +94,7 @@ test("cf-clean owns reference loading and remains read-only", async () => {
 
   assert.match(
     cleanContract,
-    /Check whether `\.cflow\/cf-clean-map\.md` exists by testing that path directly: `\.cflow\/` is git-ignored, so a file search that honors ignore files does not list it\. When the target is the repository, an area of that map, or a request to continue from it, read `references\/map\.md`, which .+ Otherwise read `references\/context-gate\.md`, which/,
+    /Check whether `\.cflow\/cf-clean-map\.md` exists by testing that path directly: `\.cflow\/` is git-ignored, so a file search that honors ignore files does not list it\. When the target is the repository, an area of that map, or a request to continue from it, read `references\/map\.md`, which .+ Otherwise read the primary files as you judge best\. If you split the pass, read `references\/split-pass\.md`, which/,
   );
   assert.match(
     cleanContract,
@@ -113,8 +113,9 @@ test("cf-clean owns reference loading and remains read-only", async () => {
   assert.match(cleanContract, /\*\*Coverage\*\*: when the pass swept an area of the map/);
   assert.match(cleanContract, /Owns `\.cflow\/cf-clean-recap\.md`/);
   assert.match(cleanContract, /Create or update no other repository file/);
-  assert.match(cleanContract, /For `batched`, every batch applies every lens\./);
-  assert.match(cleanContract, /shared reference owns batching and completion/);
+  // No measured gate: the model splits a large pass on its own and keeps the recap.
+  assert.match(cleanContract, /However you split the reading, every lens runs on every primary file before step 5\./);
+  assert.doesNotMatch(cleanContract, /context gate|context-gate|`batched`|Context budget/i);
   assert.match(cleanContract, /not assessed in this pass/);
   assert.match(cleanContract, /Do not classify tests, report a test count/);
   assert.match(cleanContract, /never unqualified `clear` or `commit-ready`/);
@@ -162,14 +163,13 @@ test("cf-clean owns reference loading and remains read-only", async () => {
   assert.match(referenceAudit, /Report each surviving stale reference and do not modify it/);
 
   assert.deepEqual(cleanFlow.required, [
-    "references/context-gate.md",
     "references/sweep.md",
     "references/navigation-cost.md",
     "references/string-boundaries.md",
   ]);
   assert.deepEqual(cleanFlow.conditional, [
     "references/map.md",
-    "references/batched-execution.md",
+    "references/split-pass.md",
     "references/reference-audit.md",
     "references/handoff.md",
   ]);
