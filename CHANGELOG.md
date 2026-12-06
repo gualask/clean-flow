@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 - 2026-12-06
+
+### Changed
+
+- `cf-clean` no longer measures the target before reading it or forces a fixed batch split: it reads the files as it judges best and, when it splits a large pass, keeps the findings in its recap as before. Its output no longer has a Context budget slot, and the map no longer has a policy column.
+- `cf-clean` and `cf-cognitive` leave a test module inside a source file, such as Rust's `#[cfg(test)] mod tests`, out of the file's length.
+
 ## 0.6.0 - 2026-12-01
 
 ### Added
